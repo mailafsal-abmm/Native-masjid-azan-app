@@ -33,6 +33,26 @@ public class AlarmReceiver extends BroadcastReceiver {
     // like the 🌙 emoji. Used by every notification the app posts.
     public static final int ACCENT_GOLD = 0xFFFFC93C;
 
+    // The full-colour golden moon picture (your 🌙 image). Android draws the small icon in the
+    // notification header as a flat one-colour silhouette and darkens light colours on a light
+    // background, so a real golden moon can only be shown as the notification's picture
+    // (large icon). Set this to false to switch the picture off again.
+    public static final boolean GOLD_MOON_PICTURE_ON = true;
+    private static android.graphics.Bitmap goldMoonBitmap;
+
+    static android.graphics.Bitmap goldMoon(Context context) {
+        if (!GOLD_MOON_PICTURE_ON) return null;
+        try {
+            if (goldMoonBitmap == null) {
+                goldMoonBitmap = android.graphics.BitmapFactory.decodeResource(
+                    context.getApplicationContext().getResources(), R.drawable.ic_moon_gold);
+            }
+            return goldMoonBitmap;
+        } catch (Exception e) {
+            return null;   // never let a picture problem stop a notification
+        }
+    }
+
     @Override
     public void onReceive(Context context, Intent intent) {
         // Briefly wake the CPU so notification/service startup isn't cut off
@@ -161,6 +181,7 @@ public class AlarmReceiver extends BroadcastReceiver {
             Notification n = new NotificationCompat.Builder(context, CHANNEL_ID_ALERTS)
                 .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(ACCENT_GOLD)
+            .setLargeIcon(goldMoon(context))
                 .setContentTitle("🕌 " + nameEn + " Azan time")
                 .setContentText("Open the app to play the azan")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -217,6 +238,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         Notification notification = new NotificationCompat.Builder(context, CHANNEL_ID_ALERTS)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(ACCENT_GOLD)
+            .setLargeIcon(goldMoon(context))
             .setContentTitle("🕌 Inshaa Allah - " + nameEn + " Azan starts in 5 mins")
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -240,6 +262,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         Notification notification = new NotificationCompat.Builder(context, CHANNEL_ID_ALERTS)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(ACCENT_GOLD)
+            .setLargeIcon(goldMoon(context))
             .setContentTitle("🕌 Inshaa allah - " + nameEn + " Iqama starts in 5 minutes")
             .setContentText(nameEn + " Prayer starts in 5 minutes")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -266,6 +289,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         Notification notification = new NotificationCompat.Builder(context, CHANNEL_ID_ALERTS)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(ACCENT_GOLD)
+            .setLargeIcon(goldMoon(context))
             .setContentTitle("🌅 Sunrise Now — Alhamdulillah")
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
@@ -288,6 +312,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         Notification notification = new NotificationCompat.Builder(context, CHANNEL_ID_ALERTS)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setColor(ACCENT_GOLD)
+            .setLargeIcon(goldMoon(context))
             .setContentTitle("🕌 Jumma reminder — Alhamdulillah")
             .setContentText("Noon - Inshaa Allah Ready for Jumma")
             .setStyle(new NotificationCompat.BigTextStyle().bigText("Noon - Inshaa Allah Ready for Jumma"))
