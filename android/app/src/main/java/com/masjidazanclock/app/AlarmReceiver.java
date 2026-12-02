@@ -37,7 +37,7 @@ public class AlarmReceiver extends BroadcastReceiver {
     // notification header as a flat one-colour silhouette and darkens light colours on a light
     // background, so a real golden moon can only be shown as the notification's picture
     // (large icon). Set this to false to switch the picture off again.
-    public static final boolean GOLD_MOON_PICTURE_ON = true;
+    public static final boolean GOLD_MOON_PICTURE_ON = false;
     private static android.graphics.Bitmap goldMoonBitmap;
 
     static android.graphics.Bitmap goldMoon(Context context) {
